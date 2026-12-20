@@ -1,0 +1,6 @@
+admin
+user
+guest
+test
+backup
+msfadmin

@@ -1,0 +1,36 @@
+# Exemplo de configuração Fail2Ban (/etc/fail2ban/jail.local)
+# Mitigação contra ataques de força bruta e password spraying.
+
+[DEFAULT]
+# Tempo de bloqueio padrão (1 hora)
+bantime = 3600
+# Janela de observação das tentativas falhas (10 minutos)
+findtime = 600
+# Máximo de tentativas antes do bloqueio
+maxretry = 5
+# IPs confiáveis da rede de gerenciamento (ajuste conforme seu ambiente)
+ignoreip = 127.0.0.1/8 ::1
+
+# Proteção para serviço FTP (vsftpd)
+[vsftpd]
+enabled = true
+port = ftp,ftp-data,ftps,ftps-data
+logpath = /var/log/vsftpd.log
+maxretry = 4
+bantime = 7200
+
+# Proteção para SSH (alternativa segura ao FTP/Telnet)
+[sshd]
+enabled = true
+port = ssh
+logpath = /var/log/auth.log
+maxretry = 4
+bantime = 7200
+
+# Proteção para tentativas repetidas em aplicação Web (ex.: Apache/Nginx)
+[apache-auth]
+enabled = true
+port = http,https
+logpath = /var/log/apache2/error.log
+maxretry = 5
+bantime = 3600

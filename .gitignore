@@ -1,0 +1,32 @@
+# Arquivos de ambiente e sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs reais de execução em laboratório (mantenha apenas logs sintéticos em scripts/sample_logs/)
+logs/
+*.log
+!scripts/sample_logs/*.log
+
+# Capturas de rede e artefatos binários temporários
+*.pcap
+*.pcapng
+*.cap
+
+# Arquivos temporários do Medusa / Python
+*.restore
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Imagens de máquinas virtuais (nunca subir para o GitHub!)
+*.vdi
+*.vmdk
+*.ova
+*.ovf
+*.iso
+
+# Credenciais locais / variáveis de ambiente
+.env
+*.secret
